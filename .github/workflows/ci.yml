@@ -46,7 +46,7 @@ jobs:
             ${{ runner.os }}-cargo-build-
 
       - name: Start LocalStack
-        uses: LocalStack/setup-localstack@v0.2.4
+        uses: LocalStack/setup-localstack@v0.3.0
         with:
           image-tag: 'latest'
           install-awslocal: 'true'
