@@ -5,9 +5,10 @@ edition = "2024"
 
 [dependencies]
 aws-config = { version = "1.8.11", features = ["behavior-version-latest"] }
-aws-sdk-apigateway = "1"
-aws-sdk-ecs = "1"
-aws-sdk-elasticloadbalancingv2 = "1.104.0"
+# Use the modern HTTPS client without the legacy, unpatched TLS connector.
+aws-sdk-apigateway = { version = "1", default-features = false, features = ["default-https-client", "rt-tokio"] }
+aws-sdk-ecs = { version = "1", default-features = false, features = ["default-https-client", "rt-tokio"] }
+aws-sdk-elasticloadbalancingv2 = { version = "1.104.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
 clap = { version = "4.5.54", features = ["derive"] }
 color-eyre = "0.6.5"
 crossbeam = "0.8"
@@ -15,6 +16,6 @@ skim = "0.20.5"
 tokio = { version = "1.49.0", features = ["full"] }
 
 [dev-dependencies]
-aws-sdk-ec2 = "1"
+aws-sdk-ec2 = { version = "1", default-features = false, features = ["default-https-client", "rt-tokio"] }
 insta = { version = "1.40", features = ["filters"] }
 uuid = { version = "1.19", features = ["v4"] }
